@@ -2,6 +2,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -9,11 +14,12 @@ from typing import Any
 
 import yaml
 
-from crawl_and_build_who_db import RAW_XML_DIR, connect, download_xml, import_xml, safe_slug, validate_xml_export
+from crawl_and_build_who_db import RAW_XML_DIR, connect, import_xml, safe_slug, validate_xml_export
 from matching_db import optimize_database
 from who_common import DEFAULT_DB, REPORT_DIR, utc_now
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+CRAWL_SCRIPT = Path(__file__).resolve().parent / "crawl_and_build_who_db.py"
 
 
 def parse_args() -> argparse.Namespace:
@@ -80,6 +86,114 @@ def latest_matching_xml(field: str, term: str, recruitment_status: str) -> Path 
         if validate_xml_export(candidate)["valid"]:
             return candidate
     return None
+
+
+def build_download_subprocess_command(
+    run_args: SimpleNamespace,
+    *,
+    result_json: Path,
+    python_exe: str = sys.executable,
+) -> list[str]:
+    command = [
+        python_exe,
+        str(CRAWL_SCRIPT),
+        "--download-only",
+        "--terms",
+        str(run_args.terms),
+        "--field",
+        str(run_args.field),
+        "--term",
+        str(run_args.term),
+        "--recruitment-status",
+        str(run_args.recruitment_status),
+        "--search-timeout-ms",
+        str(run_args.search_timeout_ms),
+        "--download-timeout-ms",
+        str(run_args.download_timeout_ms),
+        "--result-json",
+        str(result_json),
+    ]
+    if getattr(run_args, "title_term", ""):
+        command.extend(["--title-term", str(run_args.title_term)])
+    if getattr(run_args, "condition_term", ""):
+        command.extend(["--condition-term", str(run_args.condition_term)])
+    if getattr(run_args, "intervention_term", ""):
+        command.extend(["--intervention-term", str(run_args.intervention_term)])
+    if getattr(run_args, "date_start", ""):
+        command.extend(["--date-start", str(run_args.date_start)])
+    if getattr(run_args, "date_end", ""):
+        command.extend(["--date-end", str(run_args.date_end)])
+    if getattr(run_args, "headful", False):
+        command.append("--headful")
+    if getattr(run_args, "chrome_exe", ""):
+        command.extend(["--chrome-exe", str(run_args.chrome_exe)])
+    return command
+
+
+def download_xml_in_subprocess(
+    run_args: SimpleNamespace,
+    *,
+    python_exe: str = sys.executable,
+) -> tuple[Path, dict[str, Any]]:
+    """Run each Playwright download attempt in a fresh Python process.
+
+    Playwright's sync API can leave its internal asyncio loop poisoned in the
+    current process after a failed browser teardown. Isolating each attempt in
+    a dedicated subprocess guarantees retries start with a clean event loop and
+    no leaked browser process.
+    """
+    timeout_seconds = max(
+        60.0,
+        (int(run_args.search_timeout_ms) + int(run_args.download_timeout_ms)) / 1000.0 + 120.0,
+    )
+    with tempfile.TemporaryDirectory(prefix="who-dl-") as tmp_dir:
+        result_json = Path(tmp_dir) / "download_result.json"
+        command = build_download_subprocess_command(
+            run_args, result_json=result_json, python_exe=python_exe
+        )
+        proc = subprocess.Popen(
+            command,
+            cwd=PROJECT_ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=(os.name == "posix"),
+        )
+        try:
+            stdout, stderr = proc.communicate(timeout=timeout_seconds)
+        except subprocess.TimeoutExpired as exc:
+            if os.name == "posix":
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            else:
+                proc.kill()
+            proc.communicate()
+            raise RuntimeError(
+                f"WHO download subprocess timed out after {int(timeout_seconds)}s for {run_args.term}"
+            ) from exc
+        if proc.returncode != 0:
+            detail = (stderr or stdout or "").strip()
+            tail = detail.splitlines()[-6:] if detail else []
+            summary = " | ".join(line.strip() for line in tail if line.strip())
+            raise RuntimeError(
+                f"WHO download subprocess failed (exit {proc.returncode}) for {run_args.term}: {summary or 'no output'}"
+            )
+        if not result_json.is_file():
+            raise RuntimeError(
+                f"WHO download subprocess exited 0 without writing result JSON for {run_args.term}"
+            )
+        payload = json.loads(result_json.read_text(encoding="utf-8"))
+        xml_path_raw = payload.get("xml_path")
+        search_meta = payload.get("search")
+        if not xml_path_raw or not isinstance(search_meta, dict):
+            raise RuntimeError(f"WHO download subprocess returned incomplete payload for {run_args.term}")
+        return Path(xml_path_raw), search_meta
+
+
+def download_xml(run_args: SimpleNamespace) -> tuple[Path, dict[str, Any]]:
+    return download_xml_in_subprocess(run_args)
 
 
 def db_counts(conn) -> dict[str, int]:

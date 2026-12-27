@@ -53,6 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--recruitment-status", choices=["recruiting", "all"], default="recruiting")
     parser.add_argument("--xml", type=Path, help="Use an existing WHO ICTRP XML export instead of downloading.")
     parser.add_argument("--download-only", action="store_true", help="Download XML and stop before database import.")
+    parser.add_argument("--result-json", type=Path, help="Optional JSON path to write the download/build report.")
     parser.add_argument("--headful", action="store_true")
     parser.add_argument("--chrome-exe", default="", help="Optional Chrome/Edge executable. Defaults to common Windows paths.")
     parser.add_argument("--search-timeout-ms", type=int, default=180000)
@@ -227,39 +228,53 @@ def download_xml(args: argparse.Namespace) -> tuple[Path, dict[str, Any]]:
     exported_at = utc_now().replace(":", "").replace("+", "Z")
     xml_path = RAW_XML_DIR / f"who_ictrp_{args.recruitment_status}_{args.field}_{safe_slug(args.term)}_{exported_at}.xml"
     partial_path = xml_path.with_suffix(xml_path.suffix + ".part")
-    with sync_playwright() as p:
-        launch_options = {
-            "headless": not args.headful,
-            "args": ["--disable-blink-features=AutomationControlled"],
-        }
-        if chrome is not None:
-            launch_options["executable_path"] = str(chrome)
-        browser = p.chromium.launch(**launch_options)
-        context = browser.new_context(
-            accept_downloads=True,
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-            ),
-        )
-        page = context.new_page()
-        page.set_default_timeout(args.search_timeout_ms)
-        page.on("dialog", lambda dialog: dialog.accept())
-        total_records, total_trials, summary = fill_search(page, args)
-        click_attached_control(
-            page, "#ctl00_ContentPlaceHolder1_btnLaunchDialogTerms", args.search_timeout_ms
-        )
-        click_attached_control(page, "#ctl00_ContentPlaceHolder1_btnExport", args.search_timeout_ms)
-        with page.expect_download(timeout=args.download_timeout_ms) as download_info:
-            click_attached_control(
-                page,
-                "#ctl00_ContentPlaceHolder1_ucExportDefault_butExportAllTrials",
-                args.search_timeout_ms,
-            )
-        download = download_info.value
-        download.save_as(str(partial_path))
-        context.close()
-        browser.close()
+    try:
+        with sync_playwright() as p:
+            launch_options = {
+                "headless": not args.headful,
+                "args": ["--disable-blink-features=AutomationControlled"],
+            }
+            if chrome is not None:
+                launch_options["executable_path"] = str(chrome)
+            browser = p.chromium.launch(**launch_options)
+            context = None
+            try:
+                context = browser.new_context(
+                    accept_downloads=True,
+                    user_agent=(
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+                    ),
+                )
+                page = context.new_page()
+                page.set_default_timeout(args.search_timeout_ms)
+                page.on("dialog", lambda dialog: dialog.accept())
+                total_records, total_trials, summary = fill_search(page, args)
+                click_attached_control(
+                    page, "#ctl00_ContentPlaceHolder1_btnLaunchDialogTerms", args.search_timeout_ms
+                )
+                click_attached_control(page, "#ctl00_ContentPlaceHolder1_btnExport", args.search_timeout_ms)
+                with page.expect_download(timeout=args.download_timeout_ms) as download_info:
+                    click_attached_control(
+                        page,
+                        "#ctl00_ContentPlaceHolder1_ucExportDefault_butExportAllTrials",
+                        args.search_timeout_ms,
+                    )
+                download = download_info.value
+                download.save_as(str(partial_path))
+            finally:
+                if context is not None:
+                    try:
+                        context.close()
+                    except Exception:
+                        pass
+                try:
+                    browser.close()
+                except Exception:
+                    pass
+    except Exception:
+        partial_path.unlink(missing_ok=True)
+        raise
     validation = validate_xml_export(partial_path, expected_trials=total_trials)
     if not validation["valid"]:
         partial_path.unlink(missing_ok=True)
@@ -628,10 +643,11 @@ def main() -> None:
             xml_path, search_meta = download_xml(args)
         if args.download_only:
             report = {"xml_path": str(xml_path), "search": search_meta, "download_only": True}
-            (REPORT_DIR / "who_build_report.json").write_text(
-                json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
+            serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+            (REPORT_DIR / "who_build_report.json").write_text(serialized, encoding="utf-8")
+            if args.result_json:
+                args.result_json.parent.mkdir(parents=True, exist_ok=True)
+                args.result_json.write_text(serialized, encoding="utf-8")
             print(json.dumps(report, ensure_ascii=False, sort_keys=True))
             return
         conn = connect(args.out, args.reset)
