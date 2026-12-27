@@ -53,6 +53,14 @@ def parse_args() -> argparse.Namespace:
         "--use-existing-staging", action="store_true",
         help="Validate and promote an already completed .next.db after a publication-step failure.",
     )
+    parser.add_argument(
+        "--resume-max-age-hours", type=float, default=24.0,
+        help="Resume an incomplete staging database modified within this many hours (0 disables).",
+    )
+    parser.add_argument(
+        "--force-reset", action="store_true",
+        help="Discard any existing staging database and rebuild from scratch.",
+    )
     parser.add_argument("--minimum-trials", type=int, default=1000)
     parser.add_argument("--minimum-old-ratio", type=float, default=0.70)
     parser.add_argument(
@@ -193,10 +201,33 @@ def prune_unreferenced_raw_xml(production: Path) -> dict[str, int]:
     }
 
 
-def build_command(args: argparse.Namespace, staging: Path) -> list[str]:
+def can_resume_staging(staging: Path, *, max_age_hours: float = 24.0) -> bool:
+    """Return True if staging is a fresh partial build with committed searches."""
+    if max_age_hours <= 0 or not staging.is_file() or staging.stat().st_size == 0:
+        return False
+    age_seconds = max(0.0, dt.datetime.now(dt.timezone.utc).timestamp() - staging.stat().st_mtime)
+    if age_seconds > max_age_hours * 3600.0:
+        return False
+    try:
+        conn = sqlite3.connect(staging)
+    except sqlite3.Error:
+        return False
+    try:
+        if "who_search_runs" not in table_names(conn):
+            return False
+        completed = int(conn.execute("SELECT COUNT(*) FROM who_search_runs").fetchone()[0])
+        return completed > 0
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
+def build_command(args: argparse.Namespace, staging: Path, *, resume: bool = False) -> list[str]:
+    mode_flag = "--resume" if resume else "--reset"
     command = [
         args.python, str(PROJECT_ROOT / "scripts" / "run_full_who_pipeline.py"),
-        "--reset", "--strategy", str(args.strategy), "--terms", str(args.terms),
+        mode_flag, "--strategy", str(args.strategy), "--terms", str(args.terms),
         "--out", str(staging), "--download-timeout-ms", "1800000",
         "--download-retries", "3",
     ]
@@ -238,13 +269,18 @@ def main() -> None:
                 if mode == "hybrid" and production_database_mode(staging) != "hybrid":
                     raise RuntimeError("refusing to promote a WHO-only staging database over a hybrid production database")
             else:
-                for base in (staging, who_staging):
-                    for suffix in ("", "-wal", "-shm"):
-                        candidate = Path(str(base) + suffix)
-                        if candidate.exists():
-                            candidate.unlink()
                 build_target = who_staging if mode == "hybrid" else staging
-                command = build_command(args, build_target)
+                resuming = (not args.force_reset) and can_resume_staging(
+                    build_target, max_age_hours=args.resume_max_age_hours
+                )
+                if not resuming:
+                    for base in (staging, who_staging):
+                        for suffix in ("", "-wal", "-shm"):
+                            candidate = Path(str(base) + suffix)
+                            if candidate.exists():
+                                candidate.unlink()
+                command = build_command(args, build_target, resume=resuming)
+                status["resumed_staging"] = resuming
                 status["command"] = command
                 write_status(args.status_file, status)
                 subprocess.run(command, cwd=PROJECT_ROOT, check=True)
