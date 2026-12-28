@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import sqlite3
@@ -168,6 +169,19 @@ class PipelineSubprocessDownloadTests(unittest.TestCase):
         self.assertNotIn("--resume", fresh)
         self.assertIn("--resume", resumed)
         self.assertNotIn("--reset", resumed)
+
+    def test_load_strategy_activates_2026_q4_and_skips_future_date_windows(self) -> None:
+        strategy = ROOT / "config" / "who_search_strategy.yaml"
+        dec_2026 = {s["term"] for s in run_full_who_pipeline.load_strategy(strategy, False, as_of=dt.date(2026, 12, 28))}
+        self.assertIn("core_2026_q4", dec_2026)
+        self.assertNotIn("core_2027_q1", dec_2026)
+        self.assertNotIn("oncology_intervention_2027", dec_2026)
+
+        jan_2027 = {s["term"] for s in run_full_who_pipeline.load_strategy(strategy, False, as_of=dt.date(2027, 1, 5))}
+        self.assertIn("core_2026_q4", jan_2027)
+        self.assertIn("core_2027_q1", jan_2027)
+        self.assertIn("oncology_intervention_2027", jan_2027)
+        self.assertNotIn("core_2027_q2", jan_2027)
 
 
 if __name__ == "__main__":
