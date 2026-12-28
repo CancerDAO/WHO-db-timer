@@ -63,61 +63,197 @@ searches:
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     rationale: Date-split Title OR Condition core cancer disease recall.
   - field: title_condition
-    term: core_2017
+    term: core_2017_h1
     recruitment_status: recruiting
     date_start: 01/01/2017
+    date_end: 30/06/2017
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Half-year split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2017_h2
+    recruitment_status: recruiting
+    date_start: 01/07/2017
     date_end: 31/12/2017
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Half-year split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2018
+    term: core_2018_h1
     recruitment_status: recruiting
     date_start: 01/01/2018
+    date_end: 30/06/2018
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Half-year split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2018_h2
+    recruitment_status: recruiting
+    date_start: 01/07/2018
     date_end: 31/12/2018
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Half-year split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2019
+    term: core_2019_q1
     recruitment_status: recruiting
     date_start: 01/01/2019
+    date_end: 31/03/2019
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2019_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2019
+    date_end: 30/06/2019
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2019_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2019
+    date_end: 30/09/2019
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2019_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2019
     date_end: 31/12/2019
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2020
+    term: core_2020_q1
     recruitment_status: recruiting
     date_start: 01/01/2020
+    date_end: 31/03/2020
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2020_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2020
+    date_end: 30/06/2020
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2020_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2020
+    date_end: 30/09/2020
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2020_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2020
     date_end: 31/12/2020
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2021
+    term: core_2021_q1
     recruitment_status: recruiting
     date_start: 01/01/2021
+    date_end: 31/03/2021
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2021_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2021
+    date_end: 30/06/2021
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2021_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2021
+    date_end: 30/09/2021
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2021_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2021
     date_end: 31/12/2021
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2022
+    term: core_2022_q1
     recruitment_status: recruiting
     date_start: 01/01/2022
+    date_end: 31/03/2022
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2022_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2022
+    date_end: 30/06/2022
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2022_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2022
+    date_end: 30/09/2022
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2022_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2022
     date_end: 31/12/2022
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
-    term: core_2023
+    term: core_2023_q1
     recruitment_status: recruiting
     date_start: 01/01/2023
+    date_end: 31/03/2023
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2023_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2023
+    date_end: 30/06/2023
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2023_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2023
+    date_end: 30/09/2023
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2023_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2023
     date_end: 31/12/2023
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
-    rationale: Date-split Title OR Condition core cancer disease recall.
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: title_condition
     term: core_2024_q1
     recruitment_status: recruiting

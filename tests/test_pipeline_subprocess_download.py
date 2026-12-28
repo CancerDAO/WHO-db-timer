@@ -183,6 +183,27 @@ class PipelineSubprocessDownloadTests(unittest.TestCase):
         self.assertIn("oncology_intervention_2027", jan_2027)
         self.assertNotIn("core_2027_q2", jan_2027)
 
+    def test_title_condition_windows_cover_1900_through_2027_contiguously(self) -> None:
+        strategy = ROOT / "config" / "who_search_strategy.yaml"
+        searches = run_full_who_pipeline.load_strategy(strategy, False, as_of=dt.date(2027, 12, 31))
+        tc = [s for s in searches if s["field"] == "title_condition"]
+        ranges = [
+            (
+                run_full_who_pipeline.parse_who_date(s["date_start"]),
+                run_full_who_pipeline.parse_who_date(s["date_end"]),
+                s["term"],
+            )
+            for s in tc
+        ]
+        self.assertEqual(ranges[0][0], dt.date(1900, 1, 1))
+        self.assertEqual(ranges[-1][1], dt.date(2027, 12, 31))
+        for prev, curr in zip(ranges, ranges[1:]):
+            self.assertEqual(
+                prev[1] + dt.timedelta(days=1),
+                curr[0],
+                f"Gap or overlap between {prev[2]} ({prev[1]}) and {curr[2]} ({curr[0]})",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
