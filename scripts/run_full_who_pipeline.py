@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import signal
@@ -42,11 +43,27 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_strategy(path: Path, include_optional: bool) -> list[dict[str, Any]]:
+def parse_who_date(value: str) -> dt.date | None:
+    text = (value or "").strip()
+    if not text:
+        return None
+    try:
+        return dt.datetime.strptime(text, "%d/%m/%Y").date()
+    except ValueError:
+        return None
+
+
+def load_strategy(
+    path: Path,
+    include_optional: bool,
+    *,
+    as_of: dt.date | None = None,
+) -> list[dict[str, Any]]:
     config = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     searches = list(config.get("searches") or [])
     if include_optional:
         searches.extend(config.get("optional_searches") or [])
+    today = as_of or dt.datetime.now(dt.timezone.utc).date()
     normalized = []
     seen = set()
     for search in searches:
@@ -59,6 +76,9 @@ def load_strategy(path: Path, include_optional: bool) -> list[dict[str, Any]]:
         intervention_term = str(search.get("intervention_term", "")).strip()
         date_start = str(search.get("date_start", "")).strip()
         date_end = str(search.get("date_end", "")).strip()
+        parsed_start = parse_who_date(date_start)
+        if parsed_start is not None and parsed_start > today:
+            continue
         recruitment_status = str(search.get("recruitment_status", "recruiting")).strip().lower()
         if recruitment_status not in {"recruiting", "all"}:
             recruitment_status = "recruiting"

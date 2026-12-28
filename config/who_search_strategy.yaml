@@ -206,6 +206,46 @@ searches:
     title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
     rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2026_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2026
+    date_end: 31/12/2026
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2027_q1
+    recruitment_status: recruiting
+    date_start: 01/01/2027
+    date_end: 31/03/2027
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2027_q2
+    recruitment_status: recruiting
+    date_start: 01/04/2027
+    date_end: 30/06/2027
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2027_q3
+    recruitment_status: recruiting
+    date_start: 01/07/2027
+    date_end: 30/09/2027
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
+  - field: title_condition
+    term: core_2027_q4
+    recruitment_status: recruiting
+    date_start: 01/10/2027
+    date_end: 31/12/2027
+    title_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    condition_term: cancer OR carcinoma OR neoplasm OR tumor OR tumour OR malignancy OR leukemia OR leukaemia OR lymphoma OR myeloma OR melanoma OR sarcoma OR glioma OR glioblastoma OR blastoma
+    rationale: Quarter-split Title OR Condition core cancer disease recall for reliable WHO XML export.
   - field: intervention
     term: oncology_intervention_1900_2014
     recruitment_status: recruiting
@@ -295,6 +335,13 @@ searches:
     recruitment_status: recruiting
     date_start: 01/01/2026
     date_end: 31/12/2026
+    intervention_term: antineoplastic OR chemotherapy OR radiotherapy OR immunotherapy OR anticancer OR anti-cancer OR checkpoint inhibitor OR immune checkpoint OR CAR-T OR antibody-drug conjugate
+    rationale: Date-split supplemental oncology intervention recall.
+  - field: intervention
+    term: oncology_intervention_2027
+    recruitment_status: recruiting
+    date_start: 01/01/2027
+    date_end: 31/12/2027
     intervention_term: antineoplastic OR chemotherapy OR radiotherapy OR immunotherapy OR anticancer OR anti-cancer OR checkpoint inhibitor OR immune checkpoint OR CAR-T OR antibody-drug conjugate
     rationale: Date-split supplemental oncology intervention recall.
 
